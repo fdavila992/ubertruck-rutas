@@ -1,0 +1,701 @@
+<!doctype html>
+<title>Rutas UberTruck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F2E8;
+    --paper-raised:#FFFFFF;
+    --paper-sunken:#EFE9DA;
+    --ink:#221E17;
+    --ink-soft:#6E6656;
+    --ink-faint:#9A9384;
+    --line:#E1D8C2;
+    --line-strong:#CFC2A2;
+    --accent:#F2B300;
+    --accent-ink:#3E2C00;
+    --accent-deep:#B87A00;
+    --asphalt:#26241F;
+    --asphalt-line:#4A4638;
+    --good:#2E7A56;
+    --good-bg:#DEEFE4;
+    --warn:#A5690A;
+    --warn-bg:#F7E7C7;
+    --urgent:#B33D26;
+    --urgent-bg:#F6DFD6;
+    --shadow: 0 1px 2px rgba(34,30,23,0.06), 0 8px 20px -12px rgba(34,30,23,0.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#171613;
+      --paper-raised:#201E19;
+      --paper-sunken:#131210;
+      --ink:#F0EBDE;
+      --ink-soft:#AEA692;
+      --ink-faint:#78715F;
+      --line:#332F26;
+      --line-strong:#453F30;
+      --accent:#F4BB2E;
+      --accent-ink:#241900;
+      --accent-deep:#FFCE5C;
+      --asphalt:#0E0D0B;
+      --asphalt-line:#37342A;
+      --good:#7FCBA1;
+      --good-bg:rgba(127,203,161,0.14);
+      --warn:#E7B458;
+      --warn-bg:rgba(231,180,88,0.14);
+      --urgent:#EC8A6E;
+      --urgent-bg:rgba(236,138,110,0.14);
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 10px 24px -14px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#171613;
+    --paper-raised:#201E19;
+    --paper-sunken:#131210;
+    --ink:#F0EBDE;
+    --ink-soft:#AEA692;
+    --ink-faint:#78715F;
+    --line:#332F26;
+    --line-strong:#453F30;
+    --accent:#F4BB2E;
+    --accent-ink:#241900;
+    --accent-deep:#FFCE5C;
+    --asphalt:#0E0D0B;
+    --asphalt-line:#37342A;
+    --good:#7FCBA1;
+    --good-bg:rgba(127,203,161,0.14);
+    --warn:#E7B458;
+    --warn-bg:rgba(231,180,88,0.14);
+    --urgent:#EC8A6E;
+    --urgent-bg:rgba(236,138,110,0.14);
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 10px 24px -14px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:"Oswald", "Arial Narrow", sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    text-wrap:balance;
+    margin:0;
+  }
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace; font-variant-numeric:tabular-nums;}
+  a{color:inherit;}
+  button{font:inherit;}
+
+  /* ---------- Header ---------- */
+  .topbar{
+    background:var(--asphalt);
+    color:#F0EBDE;
+    padding:0.5rem 0;
+    border-bottom:4px solid var(--accent);
+  }
+  .topbar-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 1.5rem;
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:#B7AF98;
+  }
+  .topbar-inner .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;}
+
+  header.hero{
+    background:var(--asphalt);
+    color:#F4F1E6;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:10px;
+    background:repeating-linear-gradient(90deg, var(--accent) 0 28px, transparent 28px 52px);
+    opacity:0.9;
+  }
+  .hero-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:2.1rem 1.5rem 2.6rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:2rem;
+    flex-wrap:wrap;
+  }
+  .wordmark{
+    font-size:clamp(2.1rem, 4.4vw, 3rem);
+    font-weight:700;
+    letter-spacing:0.01em;
+    line-height:0.95;
+    display:flex;
+    align-items:baseline;
+    gap:0.5rem;
+  }
+  .wordmark .truck{color:var(--accent);}
+  .hero-sub{
+    margin-top:0.5rem;
+    color:#C9C2AC;
+    font-size:0.95rem;
+    max-width:34ch;
+  }
+  .hero-date{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#8D8570;
+  }
+
+  .stat-row{
+    display:flex;
+    gap:0.9rem;
+    flex-wrap:wrap;
+  }
+  .stat-chip{
+    background:rgba(244,241,230,0.06);
+    border:1px solid rgba(244,241,230,0.14);
+    border-radius:10px;
+    padding:0.6rem 1rem;
+    min-width:108px;
+  }
+  .stat-chip .n{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:1.5rem;
+    font-weight:500;
+    color:var(--accent);
+    line-height:1;
+  }
+  .stat-chip .l{
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.07em;
+    color:#B7AF98;
+    margin-top:0.3rem;
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:2rem 1.5rem 4rem;
+  }
+  .layout{
+    display:grid;
+    grid-template-columns:1fr 320px;
+    gap:1.75rem;
+    align-items:start;
+  }
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:1rem;
+    margin-bottom:1rem;
+    flex-wrap:wrap;
+  }
+  .section-head h2{font-size:1.15rem;}
+  .search{
+    display:flex;
+    align-items:center;
+    gap:0.5rem;
+    background:var(--paper-raised);
+    border:1px solid var(--line-strong);
+    border-radius:8px;
+    padding:0.4rem 0.7rem;
+    min-width:220px;
+  }
+  .search input{
+    border:none;
+    background:transparent;
+    outline:none;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:0.85rem;
+    width:100%;
+  }
+  .search input::placeholder{color:var(--ink-faint);}
+  .search svg{flex:none;color:var(--ink-faint);}
+
+  /* ---------- Route cards ---------- */
+  .routes{display:flex;flex-direction:column;gap:1.1rem;}
+  .route-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .route-top{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:1rem;
+    align-items:center;
+    padding:1rem 1.2rem;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+  }
+  .route-badge{
+    width:44px;height:44px;
+    border-radius:9px;
+    background:var(--asphalt);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Oswald",sans-serif;
+    font-size:1.15rem;
+    font-weight:600;
+    flex:none;
+  }
+  .route-meta h3{
+    font-size:1.05rem;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    flex-wrap:wrap;
+  }
+  .route-sub{
+    margin-top:0.25rem;
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    display:flex;
+    gap:0.9rem;
+    flex-wrap:wrap;
+  }
+  .route-sub span{display:inline-flex;align-items:center;gap:0.32rem;}
+
+  .status-pill{
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    padding:0.22rem 0.55rem;
+    border-radius:999px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .status-pill.activa{background:var(--warn-bg);color:var(--warn);}
+  .status-pill.completa{background:var(--good-bg);color:var(--good);}
+
+  .route-right{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+  }
+  .route-path{flex:none;}
+  .chevron{transition:transform 0.18s ease;color:var(--ink-faint);}
+  .route-card.open .chevron{transform:rotate(180deg);}
+
+  .progress-track{
+    height:5px;
+    background:var(--paper-sunken);
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--accent);
+    transition:width 0.25s ease;
+  }
+
+  .clients{
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows 0.22s ease;
+  }
+  .route-card.open .clients{grid-template-rows:1fr;}
+  .clients-inner{overflow:hidden;}
+  .client-row{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:1rem;
+    align-items:center;
+    padding:0.72rem 1.2rem;
+    border-top:1px solid var(--line);
+  }
+  .client-row:first-child{border-top:none;}
+  .client-name{font-weight:500;font-size:0.92rem;}
+  .client-addr{font-size:0.78rem;color:var(--ink-soft);margin-top:0.1rem;}
+  .client-window{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .toggle{
+    border:1px solid var(--line-strong);
+    background:var(--paper);
+    border-radius:999px;
+    padding:0.32rem 0.7rem;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+    color:var(--ink-soft);
+    transition:background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .toggle[data-state="visitado"]{background:var(--good-bg);color:var(--good);border-color:transparent;}
+  .toggle[data-state="pendiente"]{background:var(--paper);color:var(--ink-soft);}
+  .toggle[data-state="retrasado"]{background:var(--urgent-bg);color:var(--urgent);border-color:transparent;}
+  .client-row.hidden{display:none;}
+
+  /* ---------- Sidebar ---------- */
+  .side{display:flex;flex-direction:column;gap:1.25rem;position:sticky;top:1.5rem;}
+  .panel{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    padding:1.1rem 1.2rem 1.3rem;
+  }
+  .panel h2{font-size:0.92rem;margin-bottom:0.9rem;}
+  .legend{display:flex;flex-direction:column;gap:0.55rem;font-size:0.82rem;}
+  .legend .row{display:flex;justify-content:space-between;align-items:center;}
+  .legend .k{display:flex;align-items:center;gap:0.5rem;color:var(--ink-soft);}
+  .swatch{width:10px;height:10px;border-radius:3px;flex:none;}
+  .legend .v{font-family:"IBM Plex Mono",monospace;}
+
+  .depot-map{
+    width:100%;
+    border-radius:10px;
+    background:var(--asphalt);
+    display:block;
+  }
+  .depot-caption{
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    margin-top:0.7rem;
+    line-height:1.45;
+  }
+  .depot-caption b{color:var(--ink);}
+
+  footer{
+    text-align:center;
+    padding:2rem 1.5rem 3rem;
+    font-size:0.75rem;
+    color:var(--ink-faint);
+    font-family:"IBM Plex Mono",monospace;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner"><span class="dot"></span> Panel de operaciones &nbsp;·&nbsp; Bogotá D.C. &nbsp;·&nbsp; Actualizado en tiempo real</div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="wordmark">Uber<span class="truck">Truck</span></div>
+      <p class="hero-sub">Rutas de reparto y clientes por visitar, zona por zona.</p>
+      <div class="hero-date">Sábado · 22 de agosto de 2026</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-chip"><div class="n" id="statRoutes">3</div><div class="l">Rutas hoy</div></div>
+      <div class="stat-chip"><div class="n" id="statClients">16</div><div class="l">Clientes</div></div>
+      <div class="stat-chip"><div class="n" id="statPending">11</div><div class="l">Pendientes</div></div>
+      <div class="stat-chip"><div class="n" id="statDone">5</div><div class="l">Visitados</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+
+    <!-- ============ MAIN: ROUTES ============ -->
+    <div>
+      <div class="section-head">
+        <h2>Rutas activas</h2>
+        <div class="search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="clientSearch" type="text" placeholder="Buscar cliente o dirección…">
+        </div>
+      </div>
+
+      <div class="routes" id="routes">
+
+        <!-- ROUTE A -->
+        <article class="route-card open" data-route>
+          <div class="route-top" data-toggle>
+            <div class="route-badge">A</div>
+            <div class="route-meta">
+              <h3>Zona Norte <span class="status-pill activa">En curso</span></h3>
+              <div class="route-sub">
+                <span class="mono">Camilo Rojas</span>
+                <span class="mono">WKT‑482</span>
+                <span>5 clientes · 18.4 km</span>
+              </div>
+            </div>
+            <div class="route-right">
+              <svg class="route-path" width="86" height="30" viewBox="0 0 86 30" fill="none">
+                <path d="M2 22 C 14 6, 22 6, 30 16 S 46 28, 54 18 S 68 4, 84 10" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              </svg>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress style="width:40%"></div></div>
+
+          <div class="clients">
+            <div class="clients-inner">
+              <div class="client-row">
+                <div><div class="client-name">Ferretería El Tornillo</div><div class="client-addr">Cra 15 #93‑42, Chapinero Alto</div></div>
+                <div class="client-window">08:00–09:30</div>
+                <button class="toggle" data-state="visitado">Visitado</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Supermercado La Cosecha</div><div class="client-addr">Cll 100 #19‑30, Zona Rosa</div></div>
+                <div class="client-window">09:30–10:30</div>
+                <button class="toggle" data-state="visitado">Visitado</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Distribuidora Andina</div><div class="client-addr">Cra 7 #116‑50, Usaquén</div></div>
+                <div class="client-window">10:30–12:00</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Panadería San Marcos</div><div class="client-addr">Cll 127 #45‑10, Santa Bárbara</div></div>
+                <div class="client-window">12:00–13:00</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Textiles Bogotá S.A.S.</div><div class="client-addr">Cra 11 #93‑07, Chicó</div></div>
+                <div class="client-window">13:00–14:30</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROUTE B -->
+        <article class="route-card" data-route>
+          <div class="route-top" data-toggle>
+            <div class="route-badge">B</div>
+            <div class="route-meta">
+              <h3>Centro · Teusaquillo <span class="status-pill activa">En curso</span></h3>
+              <div class="route-sub">
+                <span class="mono">Marcela Uribe</span>
+                <span class="mono">SJT‑217</span>
+                <span>6 clientes · 12.9 km</span>
+              </div>
+            </div>
+            <div class="route-right">
+              <svg class="route-path" width="86" height="30" viewBox="0 0 86 30" fill="none">
+                <path d="M2 8 C 12 26, 20 26, 28 14 S 40 2, 50 12 S 64 26, 84 20" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              </svg>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress style="width:50%"></div></div>
+
+          <div class="clients">
+            <div class="clients-inner">
+              <div class="client-row">
+                <div><div class="client-name">Librería Nacional</div><div class="client-addr">Cra 13 #24‑45, La Merced</div></div>
+                <div class="client-window">08:00–09:00</div>
+                <button class="toggle" data-state="visitado">Visitado</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Café Galería</div><div class="client-addr">Cll 45 #14‑10, Teusaquillo</div></div>
+                <div class="client-window">09:00–10:00</div>
+                <button class="toggle" data-state="visitado">Visitado</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Editorial Meridiano</div><div class="client-addr">Cra 24 #39‑91, La Soledad</div></div>
+                <div class="client-window">10:00–11:30</div>
+                <button class="toggle" data-state="visitado">Visitado</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Almacén Hogar Plus</div><div class="client-addr">Cll 53 #26‑18, Palermo</div></div>
+                <div class="client-window">11:30–13:00</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Repuestos Continental</div><div class="client-addr">Cra 30 #17‑05, Ciudad Salitre</div></div>
+                <div class="client-window">13:00–14:00</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Farmacia Bienestar</div><div class="client-addr">Cll 63 #15‑22, Chapinero</div></div>
+                <div class="client-window">14:00–15:00</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROUTE C -->
+        <article class="route-card" data-route>
+          <div class="route-top" data-toggle>
+            <div class="route-badge">C</div>
+            <div class="route-meta">
+              <h3>Zona Sur <span class="status-pill activa">En curso</span></h3>
+              <div class="route-sub">
+                <span class="mono">Diego Fonseca</span>
+                <span class="mono">LRB‑905</span>
+                <span>5 clientes · 21.7 km</span>
+              </div>
+            </div>
+            <div class="route-right">
+              <svg class="route-path" width="86" height="30" viewBox="0 0 86 30" fill="none">
+                <path d="M2 20 L 20 6 L 34 18 L 48 12 C 58 8, 66 20, 84 14" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              </svg>
+              <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress style="width:0%"></div></div>
+
+          <div class="clients">
+            <div class="clients-inner">
+              <div class="client-row">
+                <div><div class="client-name">Almacenes Kennedy</div><div class="client-addr">Cra 78 #38‑15 Sur, Kennedy</div></div>
+                <div class="client-window">08:30–09:30</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Distribuciones Bosa</div><div class="client-addr">Cll 65 Sur #79‑20, Bosa</div></div>
+                <div class="client-window">09:30–11:00</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Supermercado San Rafael</div><div class="client-addr">Cra 80 #42‑60 Sur, Kennedy</div></div>
+                <div class="client-window">11:00–12:30</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Mercado Popular Bolívar</div><div class="client-addr">Cll 71 Sur #18‑40, Bolívar</div></div>
+                <div class="client-window">12:30–14:00</div>
+                <button class="toggle" data-state="retrasado">Retrasado</button>
+              </div>
+              <div class="client-row">
+                <div><div class="client-name">Ferretería El Progreso</div><div class="client-addr">Cra 68 #57 Sur‑12, Venecia</div></div>
+                <div class="client-window">14:00–15:30</div>
+                <button class="toggle" data-state="pendiente">Pendiente</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ============ SIDEBAR ============ -->
+    <div class="side">
+      <div class="panel">
+        <h2>Estado de clientes</h2>
+        <div class="legend">
+          <div class="row"><div class="k"><span class="swatch" style="background:var(--good)"></span>Visitados</div><div class="v" id="legendDone">5</div></div>
+          <div class="row"><div class="k"><span class="swatch" style="background:var(--ink-faint)"></span>Pendientes</div><div class="v" id="legendPending">10</div></div>
+          <div class="row"><div class="k"><span class="swatch" style="background:var(--urgent)"></span>Retrasados</div><div class="v" id="legendLate">1</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Bodega · orden de cargue</h2>
+        <svg class="depot-map" viewBox="0 0 300 260" fill="none">
+          <rect x="8" y="8" width="284" height="244" rx="4" stroke="var(--asphalt-line)" stroke-width="2"/>
+          <line x1="8" y1="90" x2="292" y2="90" stroke="var(--asphalt-line)" stroke-width="1.5"/>
+          <line x1="8" y1="150" x2="292" y2="150" stroke="var(--asphalt-line)" stroke-width="1.5"/>
+          <line x1="185" y1="8" x2="185" y2="150" stroke="var(--asphalt-line)" stroke-width="1.5"/>
+          <line x1="185" y1="185" x2="185" y2="252" stroke="var(--asphalt-line)" stroke-width="1.5"/>
+          <text x="24" y="34" fill="#8D8570" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">RECEPCIÓN</text>
+          <text x="24" y="118" fill="#8D8570" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">ESTANTERÍA A</text>
+          <text x="200" y="34" fill="#8D8570" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">CARGUE</text>
+          <text x="24" y="230" fill="#8D8570" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">ESTANTERÍA B</text>
+          <text x="200" y="230" fill="#8D8570" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1">MUELLE</text>
+          <path d="M28 60 C 60 60, 70 78, 95 78 S 130 60, 160 60 L 185 60 L 185 100 C 220 108, 215 128, 185 132 L 185 150 C 220 168, 215 210, 185 220 L 260 220 C 275 220, 278 205, 265 195"
+            stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.95"/>
+          <circle cx="28" cy="60" r="5" fill="var(--accent)"/>
+          <circle cx="265" cy="195" r="5" fill="var(--accent)"/>
+        </svg>
+        <p class="depot-caption"><b>Camión C‑03</b> — orden de picking para Ruta A. Recorrido de recepción a muelle marcado en amarillo, listo antes de las 07:15.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>UBERTRUCK · OPERACIONES DE REPARTO · BOGOTÁ</footer>
+
+<script>
+  const routes = document.querySelectorAll('[data-route]');
+
+  routes.forEach(route => {
+    const toggleHead = route.querySelector('[data-toggle]');
+    toggleHead.addEventListener('click', () => {
+      route.classList.toggle('open');
+    });
+
+    route.querySelectorAll('.toggle').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const state = btn.dataset.state;
+        if (state === 'pendiente') { btn.dataset.state = 'visitado'; btn.textContent = 'Visitado'; }
+        else if (state === 'visitado') { btn.dataset.state = 'pendiente'; btn.textContent = 'Pendiente'; }
+        else { btn.dataset.state = 'visitado'; btn.textContent = 'Visitado'; }
+        updateProgress(route);
+        updateSummary();
+      });
+    });
+  });
+
+  function updateProgress(route){
+    const toggles = route.querySelectorAll('.toggle');
+    const done = [...toggles].filter(t => t.dataset.state === 'visitado').length;
+    const pct = Math.round((done / toggles.length) * 100);
+    route.querySelector('[data-progress]').style.width = pct + '%';
+    const pill = route.querySelector('.status-pill');
+    if (pct === 100){ pill.textContent = 'Completada'; pill.className = 'status-pill completa'; }
+    else { pill.textContent = 'En curso'; pill.className = 'status-pill activa'; }
+  }
+
+  function updateSummary(){
+    const all = document.querySelectorAll('.toggle');
+    let done = 0, pending = 0, late = 0;
+    all.forEach(t => {
+      if (t.dataset.state === 'visitado') done++;
+      else if (t.dataset.state === 'retrasado') late++;
+      else pending++;
+    });
+    document.getElementById('statClients').textContent = all.length;
+    document.getElementById('statPending').textContent = pending + late;
+    document.getElementById('statDone').textContent = done;
+    document.getElementById('legendDone').textContent = done;
+    document.getElementById('legendPending').textContent = pending;
+    document.getElementById('legendLate').textContent = late;
+  }
+
+  document.getElementById('clientSearch').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.client-row').forEach(row => {
+      const text = row.querySelector('.client-name').textContent.toLowerCase() + ' ' + row.querySelector('.client-addr').textContent.toLowerCase();
+      const match = text.includes(q);
+      row.classList.toggle('hidden', !match);
+      if (q && match) row.closest('.route-card').classList.add('open');
+    });
+  });
+
+  updateSummary();
+</script>
